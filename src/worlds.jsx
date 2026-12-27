@@ -20,7 +20,7 @@ export function Python({id,T,submit}){
   const w=new Worker(URL.createObjectURL(new Blob([WORKER])));let timer;
   w.onmessage=({data})=>{if(data.ready){timer=setTimeout(()=>{w.terminate();setMsg(T(["Stopped: check for an endless loop.","Waa la joojiyay: eeg loop aan dhammaan."]))},5000);return}
    clearTimeout(timer);w.terminate();if(data.err){setMsg(data.err.split("\n").slice(-3).join("\n"));return}
-   const r=JSON.parse(data.r);setLog(r);setMsg("");submit(r)}};
+   const r=JSON.parse(data.r);setLog(r);setMsg("");submit(r)};
   w.postMessage(code)};
  const seen=log.slice(0,step),x=seen.filter(e=>e[0]!=="say").at(-1)?.[1]||0,said=seen.filter(e=>e[0]==="say").at(-1)?.[1];
  return <div className="grid md:grid-cols-2 gap-3">
